@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Music Background Page</title>
+  <style>
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+      background: #000;
+      overflow: hidden;
+    }
+
+    .center {
+      position: fixed;
+      inset: 0;
+    }
+
+    .center img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover; /* fills the screen */
+      object-position: center; /* keeps it centered */
+      user-select: none;
+      pointer-events: none;
+      -webkit-user-drag: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="center">
+    <img
+      src="https://media.discordapp.net/attachments/1421938351467925604/1429799221917253803/Screenshot_2025-10-20_124621.png?ex=68f773ca&is=68f6224a&hm=cd3a21fe3413137015047b8b8b08ed4fe50f6dc56a1cc6866c124d4c06afdda5&=&format=webp&quality=lossless"
+      alt="Background image"
+    />
+  </div>
+
+  <audio
+    id="bgm"
+    src="https://www.dropbox.com/scl/fi/219rm9gzpoz035sllwe0t/Office-siren-song-BEST-PART-Perfect-Love-House-of-Prince-featuring-Oezlem.mp3?rlkey=ucyhidu8t6o7d07b22zbwc1pl&st=ki9d6j68&raw=1"
+    autoplay
+    loop
+  ></audio>
+
+  <script>
+    const audio = document.getElementById("bgm");
+
+    window.addEventListener("load", () => {
+      const playPromise = audio.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {
+          console.warn("Autoplay blocked by browser; trying muted fallback...");
+          audio.muted = true;
+          audio.play().then(() => {
+            setTimeout(() => (audio.muted = false), 2000); // fade in sound after 2s
+          });
+        });
+      }
+    });
+  </script>
+</body>
+</html>
